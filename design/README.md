@@ -69,7 +69,7 @@ Same layout, same components, same category colours and the same panda. Only the
 │ ▌Reply parents   Today     │
 │                       (+)  │
 ├────────────────────────────┤
-│  Home  Calendar  Notes  ⚙  │
+│  Home  Clicker   Notes  ⚙  │
 └────────────────────────────┘
 ```
 

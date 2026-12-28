@@ -289,24 +289,4 @@ void main() {
       await app.dispose(tester);
     });
   });
-
-  group('Calendar page', () {
-    testWidgets('has a title, filters and the full calendar', (tester) async {
-      final app = await TestApp.create();
-      await app.pump(tester, location: '/calendar');
-      expect(find.text('Calendar'), findsWidgets);
-      expect(find.byType(CalendarPanel), findsOneWidget);
-      expect(find.text('Priority: Any'), findsOneWidget);
-      await app.dispose(tester);
-    });
-
-    testWidgets('on a phone it uses the compact filter button', (tester) async {
-      final app = await TestApp.create();
-      await app.pump(tester, size: phone, location: '/calendar');
-      expect(find.text('Filter'), findsOneWidget);
-      expect(find.byType(CalendarPanel), findsOneWidget);
-      expect(tester.takeException(), isNull);
-      await app.dispose(tester);
-    });
-  });
 }

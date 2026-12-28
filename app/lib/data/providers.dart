@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' show Random;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart' show ThemeMode;
@@ -16,6 +17,7 @@ import '../domain/trivia/trivia_run.dart';
 import 'canvas/canvas_service.dart';
 import 'cards/card_library.dart';
 import 'cards/collection_store.dart';
+import 'clicker/clicker_store.dart';
 import 'trivia/trivia_store.dart';
 import 'local/app_database.dart';
 import 'remote/auth_service.dart';
@@ -195,3 +197,13 @@ final todayTriviaProvider = Provider<AsyncValue<(int, List<TriviaQuestion>)>>((r
   final day = ref.watch(triviaDayProvider);
   return ref.watch(triviaBankProvider).whenData((bank) => (day, bank));
 });
+
+// ---- Fat Clicker ----
+
+final clickerStoreProvider = Provider<ClickerStore>((ref) => ClickerStore(ref.watch(databaseProvider)));
+
+/// The exact time, for working out how long the helpers were left alone. Tests set their own.
+final clickerNowProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+/// The game's luck. Tests use a seeded one.
+final clickerRandomProvider = Provider<Random>((ref) => Random());

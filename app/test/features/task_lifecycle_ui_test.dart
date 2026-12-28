@@ -514,7 +514,7 @@ void main() {
       await app.dispose(tester);
     });
 
-    testWidgets('the banner is also on the Calendar and All tasks pages', (tester) async {
+    testWidgets('the banner is also on the All tasks page', (tester) async {
       final app = await TestApp.create();
       await app.pump(tester, size: tall, location: '/tasks');
       await tester.tap(find.widgetWithText(InkWell, 'CCA').first);

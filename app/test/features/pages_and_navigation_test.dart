@@ -15,10 +15,10 @@ Finder rail(String label) => find.descendant(of: find.byType(AdaptiveScaffold), 
 
 void main() {
   group('navigation (desktop and tablet)', () {
-    testWidgets('a side rail lists Home, Calendar, Notes, Play and Settings, with no bottom bar', (tester) async {
+    testWidgets('a side rail lists Home, Clicker, Notes, Play and Settings, with no bottom bar', (tester) async {
       final app = await TestApp.create();
       await app.pump(tester);
-      for (final label in ['Home', 'Calendar', 'Notes', 'Play', 'Settings']) {
+      for (final label in ['Home', 'Clicker', 'Notes', 'Play', 'Settings']) {
         expect(rail(label), findsOneWidget, reason: label);
       }
       expect(find.byType(NavigationBar), findsNothing);
@@ -30,10 +30,9 @@ void main() {
       final app = await TestApp.create();
       await app.pump(tester);
 
-      await tester.tap(rail('Calendar'));
+      await tester.tap(rail('Clicker'));
       await TestApp.settle(tester);
-      expect(find.text('Calendar'), findsWidgets);
-      expect(find.text('October 2026'), findsOneWidget);
+      expect(find.text('Fat Clicker'), findsOneWidget);
 
       await tester.tap(rail('Notes'));
       await TestApp.settle(tester);
@@ -63,8 +62,8 @@ void main() {
     testWidgets('the current page is marked as selected', (tester) async {
       final handle = tester.ensureSemantics();
       final app = await TestApp.create();
-      await app.pump(tester, location: '/calendar');
-      expect(tester.getSemantics(find.bySemanticsLabel('Calendar').first).flagsCollection.isSelected, isNotNull);
+      await app.pump(tester, location: '/clicker');
+      expect(tester.getSemantics(find.bySemanticsLabel('Clicker').first).flagsCollection.isSelected, isNotNull);
       handle.dispose();
       await app.dispose(tester);
     });
@@ -72,7 +71,8 @@ void main() {
     for (final (path, marker) in [
       ('/', 'Good morning, Ms Tan'),
       ('/tasks', 'All tasks'),
-      ('/calendar', 'October 2026'),
+      ('/clicker', 'Fat Clicker'),
+      ('/calendar', 'Good morning, Ms Tan'), // the old Calendar tab: Home has the calendar
       ('/notes', 'Card packs'),
       ('/settings', 'Your name'),
     ]) {
@@ -105,10 +105,10 @@ void main() {
     testWidgets('each tab opens its page', (tester) async {
       final app = await TestApp.create();
       await app.pump(tester, size: phone);
-      await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Calendar')));
+      await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Clicker')));
       await TestApp.settle(tester);
       expect(find.byType(NavigationBar), findsOneWidget);
-      expect(find.text('Calendar'), findsWidgets);
+      expect(find.text('Fat Clicker'), findsOneWidget);
       await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Notes')));
       await TestApp.settle(tester);
       expect(find.text('Card packs'), findsOneWidget);
@@ -129,7 +129,7 @@ void main() {
       for (final (path, shown) in [
         ('/', true),
         ('/tasks', true),
-        ('/calendar', false),
+        ('/clicker', false),
         ('/notes', false),
         ('/settings', false),
       ]) {

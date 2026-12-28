@@ -39,6 +39,10 @@ A short daily trivia run in the **Play** tab, the same questions for everyone ea
 
 Questions come from [Open Trivia DB](https://opentdb.com) (CC BY-SA 4.0) and are built into the app, so it works offline. Details and how to refresh the questions: [docs/trivia.md](docs/trivia.md).
 
+## Clicker: Fat Clicker
+
+The **Clicker** tab is an endless idle game: tap the panda, get called fat, and pick upgrade cards from Common to Rainbow as it grows. It took the place of the Calendar tab; the calendar is still on Home. See [docs/fat-clicker.md](docs/fat-clicker.md).
+
 ## Notes: card packs
 
 The **Notes** tab is a small card-collecting game.
@@ -260,7 +264,7 @@ BamBoozled/
     │   ├── domain/                 # Task, Category, Priority, Repeat, PriorityScorer (pure Dart)
     │   └── features/
     │       ├── welcome/            # Welcome page, filters, calendar panel, Do next, This week
-    │       ├── calendar/  tasks/  settings/  auth/  notes/  play/
+    │       ├── clicker/  tasks/  settings/  auth/  notes/  play/
     └── test/                       # unit, sync, widget and screenshot tests
 ```
 

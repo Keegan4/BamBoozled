@@ -6,7 +6,7 @@ import 'core/layout/adaptive_scaffold.dart';
 import 'core/layout/compact_scale.dart';
 import 'core/theme/panda_theme.dart';
 import 'data/providers.dart';
-import 'features/calendar/calendar_page.dart';
+import 'features/clicker/clicker_page.dart';
 import 'features/notes/binder_page.dart';
 import 'features/notes/notes_page.dart';
 import 'features/play/play_page.dart';
@@ -28,9 +28,11 @@ GoRouter buildRouter({String initialLocation = '/'}) => GoRouter(
           path: '/tasks',
           pageBuilder: (_, _) => const NoTransitionPage(child: AllTasksPage()),
         ),
+        // The Calendar tab used to be here; old web links to it go to Home, which has the calendar.
+        GoRoute(path: '/calendar', redirect: (_, _) => '/'),
         GoRoute(
-          path: '/calendar',
-          pageBuilder: (_, _) => const NoTransitionPage(child: CalendarPage()),
+          path: '/clicker',
+          pageBuilder: (_, _) => const NoTransitionPage(child: ClickerPage()),
         ),
         GoRoute(
           path: '/notes',
