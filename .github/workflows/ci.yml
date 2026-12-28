@@ -63,6 +63,9 @@ jobs:
 
       - name: Keep the coverage report
         if: always()
+        # Only a copy to look at: the check above is what counts. Don't fail when the account's
+        # artifact storage is full.
+        continue-on-error: true
         uses: actions/upload-artifact@v6
         with:
           name: coverage-lcov
@@ -183,6 +186,7 @@ jobs:
         run: $BUILD_COMMAND $DEFINES
 
       - uses: actions/upload-artifact@v6
+        continue-on-error: true # a copy to try out; see the note on the coverage report
         with:
           name: ${{ matrix.artifact }}
           path: ${{ matrix.path }}
